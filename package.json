@@ -1,0 +1,26 @@
+{
+  "name": "neuro-local-assistant",
+  "version": "1.0.0",
+  "description": "Local AI Assistant for Windows 11",
+  "main": "main.js",
+  "homepage": "./",
+  "author": "NeuroLocal Team",
+  "scripts": {
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "electron-start": "wait-on http://localhost:3000 && electron .",
+    "electron-dev": "concurrently \"npm run react-start\" \"npm run electron-start\"",
+    "electron-build": "npm run react-build && electron-builder",
+    "backend-dev": "python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000",
+    "start": "concurrently \"npm run backend-dev\" \"npm run electron-dev\""
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "electron": "^latest",
+    "concurrently": "^latest",
+    "react-scripts": "5.0.0"
+  }
+}
